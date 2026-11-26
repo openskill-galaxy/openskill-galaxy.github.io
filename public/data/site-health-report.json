@@ -1,12 +1,12 @@
 {
   "platformName": "OpenSkill Galaxy",
-  "generatedAt": "2026-11-26T09:16:06.541Z",
+  "generatedAt": "2026-11-26T10:06:53.845Z",
   "moduleCount": 60,
   "summary": {
     "healthyModules": 60,
     "unhealthyModules": 0,
     "totalIssues": 0,
-    "localGitDirtyCount": 60
+    "localGitDirtyCount": 0
   },
   "totals": {
     "moduleCount": 60,
@@ -21,7 +21,7 @@
     "totalGlossary": 1675,
     "totalFaqs": 1195,
     "totalSearchIndexEntries": 8941,
-    "lastUpdated": "2026-11-26T09:16:04.916Z"
+    "lastUpdated": "2026-11-26T10:06:51.027Z"
   },
   "modules": [
     {
@@ -29,10 +29,10 @@
       "mid": "mod-ai-learning-assistant",
       "title": "AI辅助学习与自动化学习工作流",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -72,10 +72,10 @@
       "mid": "mod-ai-product-manager",
       "title": "AI 产品经理训练",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -115,10 +115,10 @@
       "mid": "mod-algorithm-interview",
       "title": "数据结构与算法刷题",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -158,10 +158,10 @@
       "mid": "mod-android-kotlin",
       "title": "Android与Kotlin移动开发",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -201,10 +201,10 @@
       "mid": "mod-big-data-spark",
       "title": "大数据与Spark基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -244,10 +244,10 @@
       "mid": "mod-c-programming",
       "title": "C 语言程序设计",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -287,10 +287,10 @@
       "mid": "mod-capstone-projects",
       "title": "综合项目实战与毕业作品",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -330,10 +330,10 @@
       "mid": "mod-cloud-computing-basic",
       "title": "云计算与云服务基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -373,10 +373,10 @@
       "mid": "mod-compiler-principles",
       "title": "编译原理基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -416,10 +416,10 @@
       "mid": "mod-computer-network",
       "title": "计算机网络学习与题库训练",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -459,10 +459,10 @@
       "mid": "mod-computer-organization",
       "title": "计算机组成原理",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -502,10 +502,10 @@
       "mid": "mod-cpp-modern",
       "title": "C++现代程序设计",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -545,10 +545,10 @@
       "mid": "mod-cs-career-interview",
       "title": "计算机求职简历与面试",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -588,10 +588,10 @@
       "mid": "mod-cybersecurity-basic",
       "title": "网络安全与安全基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -631,10 +631,10 @@
       "mid": "mod-data-analyst",
       "title": "数据分析师训练",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -674,10 +674,10 @@
       "mid": "mod-data-engineering-etl",
       "title": "数据工程与ETL管道",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -717,10 +717,10 @@
       "mid": "mod-data-warehouse-bi",
       "title": "数据仓库与BI分析",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -760,10 +760,10 @@
       "mid": "mod-database-sql",
       "title": "数据库系统与 SQL",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -803,10 +803,10 @@
       "mid": "mod-deep-learning-basic",
       "title": "深度学习基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -846,10 +846,10 @@
       "mid": "mod-digital-logic",
       "title": "数字逻辑电路",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -889,10 +889,10 @@
       "mid": "mod-discrete-math",
       "title": "离散数学基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -932,10 +932,10 @@
       "mid": "mod-distributed-systems",
       "title": "分布式系统基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -975,10 +975,10 @@
       "mid": "mod-docker-devops",
       "title": "Docker 与 DevOps 工程实践",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1018,10 +1018,10 @@
       "mid": "mod-embedded-iot",
       "title": "嵌入式C与物联网基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1061,10 +1061,10 @@
       "mid": "mod-english-cet4",
       "title": "英语四级备考",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1104,10 +1104,10 @@
       "mid": "mod-flutter-basic",
       "title": "Flutter跨端应用开发",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1147,10 +1147,10 @@
       "mid": "mod-frontend-dev",
       "title": "前端开发入门",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1190,10 +1190,10 @@
       "mid": "mod-git-github",
       "title": "Git 与 GitHub 工程协作",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1233,10 +1233,10 @@
       "mid": "mod-go-backend",
       "title": "Go语言与后端服务开发",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1276,10 +1276,10 @@
       "mid": "mod-higher-math",
       "title": "高等数学学习与题库训练",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1319,10 +1319,10 @@
       "mid": "mod-information-literacy",
       "title": "信息检索资料整理与研究能力",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1362,10 +1362,10 @@
       "mid": "mod-java-basic",
       "title": "Java 程序设计与后端基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1405,10 +1405,10 @@
       "mid": "mod-kubernetes-basic",
       "title": "Kubernetes与容器编排基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1448,10 +1448,10 @@
       "mid": "mod-learning-methods",
       "title": "高效学习方法与知识管理",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1491,10 +1491,10 @@
       "mid": "mod-linear-algebra",
       "title": "线性代数学习与题库训练",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1534,10 +1534,10 @@
       "mid": "mod-linux-shell",
       "title": "Linux 与 Shell 基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1577,10 +1577,10 @@
       "mid": "mod-llm-application",
       "title": "大模型应用开发",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1620,10 +1620,10 @@
       "mid": "mod-machine-learning-basic",
       "title": "机器学习基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1663,10 +1663,10 @@
       "mid": "mod-message-queue-kafka",
       "title": "消息队列、Kafka与异步系统",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1706,10 +1706,10 @@
       "mid": "mod-microservices-architecture",
       "title": "微服务架构与Spring Cloud",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1749,10 +1749,10 @@
       "mid": "mod-nginx-webserver",
       "title": "Nginx与Web服务部署",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1792,10 +1792,10 @@
       "mid": "mod-node-express",
       "title": "Node.js 与 Express 后端开发",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1835,10 +1835,10 @@
       "mid": "mod-observability-sre",
       "title": "可观测性SRE与线上稳定性",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1878,10 +1878,10 @@
       "mid": "mod-open-source-portfolio",
       "title": "开源项目与作品集实战",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1921,10 +1921,10 @@
       "mid": "mod-operating-system",
       "title": "操作系统学习与题库训练",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -1964,10 +1964,10 @@
       "mid": "mod-personal-productivity",
       "title": "个人效率时间管理与自我规划",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2007,10 +2007,10 @@
       "mid": "mod-probability-statistics",
       "title": "概率论与数理统计学习训练",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2050,10 +2050,10 @@
       "mid": "mod-python-basic",
       "title": "Python 基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2093,10 +2093,10 @@
       "mid": "mod-react-basic",
       "title": "React 入门与项目实战",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2136,10 +2136,10 @@
       "mid": "mod-redis-cache",
       "title": "Redis缓存与高性能数据服务",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2179,10 +2179,10 @@
       "mid": "mod-roadmap-navigator",
       "title": "学习路线规划与能力地图",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2222,10 +2222,10 @@
       "mid": "mod-rust-basic",
       "title": "Rust系统编程基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2265,10 +2265,10 @@
       "mid": "mod-software-engineering",
       "title": "软件工程与项目管理",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2308,10 +2308,10 @@
       "mid": "mod-software-testing",
       "title": "软件测试与质量保障",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2351,10 +2351,10 @@
       "mid": "mod-spring-boot",
       "title": "Spring Boot 后端项目实战",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2394,10 +2394,10 @@
       "mid": "mod-system-design-basic",
       "title": "系统设计与架构基础",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2437,10 +2437,10 @@
       "mid": "mod-technical-writing-docs",
       "title": "技术写作与文档工程",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2480,10 +2480,10 @@
       "mid": "mod-typescript-basic",
       "title": "TypeScript 基础与工程实践",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2523,10 +2523,10 @@
       "mid": "mod-ui-ux-design",
       "title": "UI/UX设计与产品原型",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
@@ -2566,10 +2566,10 @@
       "mid": "mod-vue-basic",
       "title": "Vue 3 前端开发",
       "exists": true,
-      "gitClean": false,
+      "gitClean": true,
       "remoteOk": true,
       "localStatus": {
-        "gitClean": false,
+        "gitClean": true,
         "remoteOk": true
       },
       "deployYml": true,
