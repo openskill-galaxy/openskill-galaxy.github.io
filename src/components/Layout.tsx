@@ -5,18 +5,12 @@ import Footer from "./Footer";
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-full flex flex-col bg-page">
-      {/* Subtle ambient backdrop */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(60% 40% at 50% -8%, var(--accent-soft), transparent 70%)",
-        }}
-      />
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">
+        跳到主要内容
+      </a>
       <Header />
-      <main className="flex-1">
-        <div className="container-page py-10 sm:py-12 animate-fade-in">{children}</div>
+      <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-16">
+        <div className="container-page portal-content">{children}</div>
       </main>
       <Footer />
     </div>

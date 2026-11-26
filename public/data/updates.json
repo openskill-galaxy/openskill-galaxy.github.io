@@ -1,42 +1,50 @@
 [
   {
-    "id": "upd-2026-06-25-llm",
-    "date": "2026-06-25",
+    "id": "upd-2026-11-26-learning",
+    "date": "2026-11-26",
     "type": "release",
-    "title": "新增模块：大模型应用开发",
-    "description": "《大模型应用开发》模块进入 Beta，涵盖 Prompt、RAG、Agent 与评估实践。",
-    "url": "https://openskill-galaxy.github.io/modules/llm-application"
+    "title": "新版学习界面与实作目录上线",
+    "description": "重做主站与模块导航。189 门课均有本章练习，新增 Python 和 SQL 实作入口及案例评语往返。",
+    "url": "https://openskill-galaxy.github.io/modules"
   },
   {
-    "id": "upd-2026-06-18-cicd",
-    "date": "2026-06-18",
-    "type": "release",
-    "title": "《CI/CD 基础》模块更新至稳定版",
-    "description": "补充 GitHub Actions 矩阵与缓存实战案例，状态升级为 stable。",
-    "url": "https://openskill-galaxy.github.io/modules/ci-cd-fundamentals"
-  },
-  {
-    "id": "upd-2026-06-12-dist",
-    "date": "2026-06-12",
-    "type": "news",
-    "title": "《分布式系统基础》开放公测",
-    "description": "CAP、一致性协议与容错降级章节开放社区反馈。",
-    "url": "https://openskill-galaxy.github.io/modules/distributed-systems"
-  },
-  {
-    "id": "upd-2026-06-01-portal",
-    "date": "2026-06-01",
+    "id": "upd-2026-11-21-release",
+    "date": "2026-11-21",
     "type": "event",
-    "title": "OpenSkill Galaxy 总入口站上线",
-    "description": "聚合所有技能模块、学习路径与动态的总入口站正式发布。",
-    "url": "https://openskill-galaxy.github.io/"
+    "title": "OpenSkill Galaxy 全平台内容升级发布",
+    "description": "全站技能模块、知识分类、系统化学习路径与题库索引完成全面整理与质量校验。",
+    "url": "https://openskill-galaxy.github.io/paths"
   },
   {
-    "id": "upd-2026-05-20-node",
-    "date": "2026-05-20",
+    "id": "upd-2026-11-18-llm",
+    "date": "2026-11-18",
     "type": "release",
-    "title": "《Node.js REST API 设计》模块发布",
-    "description": "从路由、中间件到错误处理与文档，完整构建一个 RESTful 服务。",
-    "url": "https://openskill-galaxy.github.io/modules/nodejs-rest-api"
+    "title": "《大模型应用开发》模块升级至稳定版",
+    "description": "涵盖 LLM 基础、Prompt 工程、RAG 知识库、Agent 与向量数据库应用实战。",
+    "url": "https://openskill-galaxy.github.io/modules/module-llm-application"
+  },
+  {
+    "id": "upd-2026-11-15-devops",
+    "date": "2026-11-15",
+    "type": "release",
+    "title": "《Docker 与 DevOps 工程实践》模块更新",
+    "description": "补充 Docker Compose、GitHub Actions CI/CD 流水线与自动化部署实战案例。",
+    "url": "https://openskill-galaxy.github.io/modules/module-docker-devops"
+  },
+  {
+    "id": "upd-2026-11-10-dist",
+    "date": "2026-11-10",
+    "type": "news",
+    "title": "《分布式系统基础》模块开放学习",
+    "description": "深入 CAP 定理、一致性模型、Raft 共识与分布式事务容错工程实践。",
+    "url": "https://openskill-galaxy.github.io/modules/module-distributed-systems"
+  },
+  {
+    "id": "upd-2026-11-05-node",
+    "date": "2026-11-05",
+    "type": "release",
+    "title": "《Node.js 与 Express 后端开发》模块上线",
+    "description": "从异步编程、REST API 路由、中间件到 JWT 鉴权与数据库工程实战。",
+    "url": "https://openskill-galaxy.github.io/modules/module-node-express"
   }
 ]

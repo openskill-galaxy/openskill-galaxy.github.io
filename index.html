@@ -6,12 +6,12 @@
     <link rel="manifest" href="/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="OpenSkill Galaxy — 开放技能星河，模块化技能学习与路径导航。" />
-    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0b0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141729" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://openskill-galaxy.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="OpenSkill Galaxy" />
-    <meta property="og:description" content="开放技能星河 — 60+ 模块化技能学习站点与通关路径导航。" />
+    <meta property="og:description" content="开放技能星河 — 模块化技能学习站点与通关路径导航。" />
     <meta property="og:url" content="https://openskill-galaxy.github.io/" />
     <meta property="og:image" content="https://openskill-galaxy.github.io/favicon.svg" />
     <meta name="twitter:card" content="summary" />
@@ -21,14 +21,33 @@
       (function () {
         try {
           var l = window.location;
-          var q = new URLSearchParams(l.search);
-          var page = q.get("page");
-          if (page !== null) {
-            q.delete("page");
-            var rest = q.toString().replace(/~and~/g, "&");
-            var path = "/" + page.replace(/~and~/g, "&").replace(/^\/+/, "");
-            history.replaceState(null, "", path + (rest ? "?" + rest : "") + l.hash);
+          var home = "%BASE_URL%";
+          if (l.pathname !== home) return;
+          var route = new URLSearchParams(l.search).get("__osg_route");
+          if (route !== null) {
+            var target = new URL(home + route, l.origin);
+            if (target.origin === l.origin && target.pathname.startsWith(home)) {
+              history.replaceState(null, "", target.pathname + target.search + target.hash);
+            }
+            return;
           }
+
+          if (!l.search || l.search.length <= 1) return;
+          var parts = l.search.slice(1).split("&");
+          var pageIdx = -1;
+          for (var i = 0; i < parts.length; i++) {
+            if (parts[i].indexOf("page=") === 0) {
+              pageIdx = i;
+              break;
+            }
+          }
+          if (pageIdx === -1) return;
+          var page = decodeURIComponent(parts[pageIdx].slice(5).replace(/\+/g, " ")).replace(/~and~/g, "&");
+          parts.splice(pageIdx, 1);
+          var rest = parts.filter(Boolean).join("&").replace(/~and~/g, "&");
+          var path = "/" + page.replace(/^\/+/, "");
+          var sep = rest ? (path.indexOf("?") === -1 ? "?" : "&") : "";
+          history.replaceState(null, "", path + sep + rest + l.hash);
         } catch (e) {}
       })();
     </script>
@@ -45,13 +64,14 @@
     </script>
     <script>
       function showUpdateToast() {
+        if (document.querySelector('.update-toast')) return;
         // 挂载后 CSS 变量已可用，直接复用设计令牌，避免硬编码色值
         const toast = document.createElement('div');
         toast.className = 'update-toast';
         toast.innerHTML = `
-          <div style="background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; max-width: 340px; font-family: Inter, system-ui, sans-serif;">
+          <div style="background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; font-family: Inter, system-ui, sans-serif;">
             <span style="font-size: 16px; color: var(--accent-text);">✦</span>
-            <div style="flex: 1;">
+            <div style="flex: 1; min-width: 0;">
               <h4 style="margin: 0; color: var(--text); font-size: 13px; font-weight: 600;">星河图谱内容升级</h4>
               <p style="margin: 4px 0 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.4;">新课程与题库内容已准备就绪，立即重载体验最新版本。</p>
             </div>
@@ -60,8 +80,10 @@
           </div>
         `;
         toast.style.position = 'fixed';
-        toast.style.bottom = '24px';
-        toast.style.right = '24px';
+        toast.style.bottom = '16px';
+        toast.style.right = '16px';
+        toast.style.width = '340px';
+        toast.style.maxWidth = 'calc(100vw - 32px)';
         toast.style.zIndex = '99999';
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(10px)';
@@ -73,15 +95,15 @@
         }, 100);
       }
 
-      if ('serviceWorker' in navigator) {
+      if ('%MODE%' === 'production' && 'serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').then(reg => {
+          navigator.serviceWorker.register('/sw.js').then(reg => {
             reg.onupdatefound = () => {
               const installingWorker = reg.installing;
               if (installingWorker) {
                 installingWorker.onstatechange = () => {
                   if (installingWorker.state === 'installed') {
-                    if (navigator.serviceWorker.controller) {
+                    if (navigator.serviceWorker.controller?.scriptURL === installingWorker.scriptURL) {
                       showUpdateToast();
                     }
                   }

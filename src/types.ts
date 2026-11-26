@@ -17,12 +17,19 @@ export interface Module {
   level: SkillLevel;
   tags: string[];
   estimatedHours: number;
+  lessonMinutes?: number;
   authors: string[];
   status: "stable" | "beta" | "draft";
   updatedAt: string; // ISO date
   repoUrl?: string;
   url?: string; // 模块站外链（如 https://openskill-galaxy.github.io/module-digital-logic/）
   topics: string[];
+}
+
+export interface LearningPathStage {
+  name: string;
+  months?: number;
+  modules: string[];
 }
 
 export interface LearningPath {
@@ -33,7 +40,13 @@ export interface LearningPath {
   level: SkillLevel;
   modules: string[]; // module ids in order
   estimatedHours: number;
+  lessonMinutes?: number;
   tags: string[];
+  targetAudience?: string;
+  estimatedMonths?: number;
+  stages?: LearningPathStage[];
+  outcomes?: string[];
+  capstoneProjects?: string[];
 }
 
 export interface UpdateItem {
@@ -46,10 +59,56 @@ export interface UpdateItem {
 }
 
 export interface SearchResult {
-  type: "module" | "path" | "category" | "lesson" | "question";
+  type: "module" | "path" | "category" | "career" | "capability" | "lesson" | "question";
   id: string;
   title: string;
   summary: string;
   url: string;
   moduleTitle?: string;
+  tags?: string[];
+  topics?: string[];
+}
+
+export interface PlatformStats {
+  moduleCount: number;
+  totalCourses: number;
+  totalLessons: number;
+  totalKnowledgePoints: number;
+  totalQuestions: number;
+  totalExams: number;
+  totalCases: number;
+  totalRoutes: number;
+  totalTags: number;
+  totalGlossary: number;
+  totalFaqs: number;
+  totalSearchIndexEntries: number;
+  lastUpdated: string;
+}
+
+export interface CareerPath {
+  id: string;
+  title: string;
+  summary: string;
+  requiredModules: string[];
+  recommendedModules: string[];
+  projectModules: string[];
+  interviewModules: string[];
+  portfolioAdvice: string;
+}
+
+export interface CapabilityDimension {
+  id: string;
+  name: string;
+  description: string;
+  beginnerModules: string[];
+  intermediateModules: string[];
+  advancedModules: string[];
+  relatedCareers: string[];
+  projectSuggestions: string[];
+}
+
+export interface ModuleDependency {
+  module: string;
+  dependsOn: string[];
+  note?: string;
 }

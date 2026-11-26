@@ -3,7 +3,7 @@
     "id": "mod-python-basic",
     "type": "module",
     "title": "Python 基础",
-    "summary": "从环境搭建到项目实战，系统学习 Python 编程语言的核心语法、数据结构、面向对象编程与标准库应用。170 课时，720 知识点，2500 道题目（8 种题型），200 案例，90 套试卷，30 学习路线。",
+    "summary": "从环境搭建到项目实战，系统学习 Python 编程语言的核心语法、数据结构、面向对象编程与标准库应用。",
     "tags": [
       "Python",
       "编程基础",
@@ -11,8 +11,8 @@
       "OOP",
       "标准库"
     ],
-    "url": "/module/module-python-basic",
-    "relatedModules": []
+    "url": "/modules/module-python-basic",
+    "category": "cat-programming"
   },
   {
     "id": "mod-digital-logic",
@@ -27,14 +27,14 @@
       "Verilog",
       "课程设计"
     ],
-    "url": "/module/module-digital-logic",
-    "relatedModules": []
+    "url": "/modules/module-digital-logic",
+    "category": "cat-hardware"
   },
   {
     "id": "mod-ai-product-manager",
     "type": "module",
     "title": "AI 产品经理训练",
-    "summary": "面向 AI 产品、Agent 产品、RAG 知识库、Prompt 工程、AI SaaS 和产品经理面试的系统训练模块。14 门课程，192 章节，820 知识点，3000 道题（7 种题型），280 案例，90 套试卷，31 学习路线。",
+    "summary": "面向 AI 产品、Agent 产品、RAG 知识库、Prompt 工程、AI SaaS 和产品经理面试的系统训练模块。",
     "tags": [
       "AI 产品",
       "产品经理",
@@ -45,14 +45,14 @@
       "作品集",
       "面试"
     ],
-    "url": "/module/module-ai-product-manager",
-    "relatedModules": []
+    "url": "/modules/module-ai-product-manager",
+    "category": "cat-product-design"
   },
   {
     "id": "mod-english-cet4",
     "type": "module",
     "title": "英语四级备考",
-    "summary": "面向大学英语四级备考的词汇、阅读、翻译、写作、听力文本训练、模拟考试与错题复盘模块。14 门课程，185 章节，820 知识点，3500 道题（7 种题型含阅读理解），240 案例，105 套试卷，31 学习路线。所有题目均为原创模拟练习。",
+    "summary": "面向大学英语四级备考的词汇、阅读、翻译、写作、听力文本训练、模拟考试与错题复盘模块。所有题目均为原创模拟练习。",
     "tags": [
       "英语四级",
       "CET4",
@@ -63,14 +63,14 @@
       "模拟考试",
       "备考"
     ],
-    "url": "/module/module-english-cet4",
-    "relatedModules": []
+    "url": "/modules/module-english-cet4",
+    "category": "cat-language-exam"
   },
   {
     "id": "mod-algorithm-interview",
     "type": "module",
     "title": "数据结构与算法刷题",
-    "summary": "面向校招、实习、技术面试和编程考试的算法学习、题库练习、模拟面试与刷题路线模块。14 门课程，185 章节，820 知识点，3500 道题（8 种题型含代码题），240 案例，105 套试卷，30 学习路线。所有题目均为原创模拟练习。",
+    "summary": "面向校招、实习、技术面试和编程考试的算法学习、题库练习、模拟面试与刷题路线模块。所有题目均为原创模拟练习。",
     "tags": [
       "数据结构",
       "算法",
@@ -81,8 +81,8 @@
       "动态规划",
       "图搜索"
     ],
-    "url": "/module/module-algorithm-interview",
-    "relatedModules": []
+    "url": "/modules/module-algorithm-interview",
+    "category": "cat-cs-core"
   },
   {
     "id": "mod-frontend-dev",
@@ -96,8 +96,8 @@
       "JavaScript",
       "响应式设计"
     ],
-    "url": "/module/module-frontend-dev",
-    "relatedModules": []
+    "url": "/modules/module-frontend-dev",
+    "category": "cat-frontend"
   },
   {
     "id": "mod-react-basic",
@@ -114,8 +114,8 @@
       "Vite",
       "GitHub Pages"
     ],
-    "url": "/module/module-react-basic",
-    "relatedModules": []
+    "url": "/modules/module-react-basic",
+    "category": "cat-frontend"
   },
   {
     "id": "mod-data-analyst",
@@ -132,8 +132,8 @@
       "业务分析",
       "面试"
     ],
-    "url": "/module/module-data-analyst",
-    "relatedModules": []
+    "url": "/modules/module-data-analyst",
+    "category": "cat-data"
   },
   {
     "id": "mod-higher-math",
@@ -150,8 +150,8 @@
       "级数",
       "题库训练"
     ],
-    "url": "/module/module-higher-math",
-    "relatedModules": []
+    "url": "/modules/module-higher-math",
+    "category": "cat-math"
   },
   {
     "id": "mod-linear-algebra",
@@ -168,8 +168,8 @@
       "二次型",
       "题库训练"
     ],
-    "url": "/module/module-linear-algebra",
-    "relatedModules": []
+    "url": "/modules/module-linear-algebra",
+    "category": "cat-math"
   },
   {
     "id": "mod-probability-statistics",
@@ -186,8 +186,8 @@
       "回归分析",
       "题库训练"
     ],
-    "url": "/module/module-probability-statistics",
-    "relatedModules": []
+    "url": "/modules/module-probability-statistics",
+    "category": "cat-math"
   },
   {
     "id": "mod-c-programming",
@@ -204,8 +204,8 @@
       "文件操作",
       "编程题"
     ],
-    "url": "/module/module-c-programming",
-    "relatedModules": []
+    "url": "/modules/module-c-programming",
+    "category": "cat-programming"
   },
   {
     "id": "mod-computer-organization",
@@ -222,8 +222,8 @@
       "数据通路",
       "I/O"
     ],
-    "url": "/module/module-computer-organization",
-    "relatedModules": []
+    "url": "/modules/module-computer-organization",
+    "category": "cat-cs-core"
   },
   {
     "id": "mod-operating-system",
@@ -241,8 +241,8 @@
       "文件系统",
       "Linux"
     ],
-    "url": "/module/module-operating-system",
-    "relatedModules": []
+    "url": "/modules/module-operating-system",
+    "category": "cat-cs-core"
   },
   {
     "id": "mod-computer-network",
@@ -259,8 +259,8 @@
       "TCP",
       "路由"
     ],
-    "url": "/module/module-computer-network",
-    "relatedModules": []
+    "url": "/modules/module-computer-network",
+    "category": "cat-cs-core"
   },
   {
     "id": "mod-database-sql",
@@ -277,8 +277,8 @@
       "范式",
       "ER图"
     ],
-    "url": "/module/module-database-sql",
-    "relatedModules": []
+    "url": "/modules/module-database-sql",
+    "category": "cat-backend"
   },
   {
     "id": "mod-java-basic",
@@ -295,8 +295,8 @@
       "Maven",
       "项目实战"
     ],
-    "url": "/module/module-java-basic",
-    "relatedModules": []
+    "url": "/modules/module-java-basic",
+    "category": "cat-programming"
   },
   {
     "id": "mod-spring-boot",
@@ -313,8 +313,8 @@
       "接口文档",
       "项目实战"
     ],
-    "url": "/module/module-spring-boot",
-    "relatedModules": []
+    "url": "/modules/module-spring-boot",
+    "category": "cat-backend"
   },
   {
     "id": "mod-linux-shell",
@@ -331,8 +331,8 @@
       "进程",
       "自动化脚本"
     ],
-    "url": "/module/module-linux-shell",
-    "relatedModules": []
+    "url": "/modules/module-linux-shell",
+    "category": "cat-devops"
   },
   {
     "id": "mod-git-github",
@@ -349,8 +349,8 @@
       "GitHub Pages",
       "开源协作"
     ],
-    "url": "/module/module-git-github",
-    "relatedModules": []
+    "url": "/modules/module-git-github",
+    "category": "cat-devops"
   },
   {
     "id": "mod-software-testing",
@@ -367,8 +367,8 @@
       "质量保障",
       "测试报告"
     ],
-    "url": "/module/module-software-testing",
-    "relatedModules": []
+    "url": "/modules/module-software-testing",
+    "category": "cat-cs-core"
   },
   {
     "id": "mod-typescript-basic",
@@ -385,8 +385,8 @@
       "tsconfig",
       "代码质量"
     ],
-    "url": "/module/module-typescript-basic",
-    "relatedModules": []
+    "url": "/modules/module-typescript-basic",
+    "category": "cat-frontend"
   },
   {
     "id": "mod-node-express",
@@ -403,8 +403,8 @@
       "异步编程",
       "全栈开发"
     ],
-    "url": "/module/module-node-express",
-    "relatedModules": []
+    "url": "/modules/module-node-express",
+    "category": "cat-backend"
   },
   {
     "id": "mod-vue-basic",
@@ -421,8 +421,8 @@
       "Vite",
       "项目实战"
     ],
-    "url": "/module/module-vue-basic",
-    "relatedModules": []
+    "url": "/modules/module-vue-basic",
+    "category": "cat-frontend"
   },
   {
     "id": "mod-docker-devops",
@@ -439,8 +439,8 @@
       "GitHub Actions",
       "部署"
     ],
-    "url": "/module/module-docker-devops",
-    "relatedModules": []
+    "url": "/modules/module-docker-devops",
+    "category": "cat-devops"
   },
   {
     "id": "mod-cloud-computing-basic",
@@ -457,8 +457,8 @@
       "Serverless",
       "云部署"
     ],
-    "url": "/module/module-cloud-computing-basic",
-    "relatedModules": []
+    "url": "/modules/module-cloud-computing-basic",
+    "category": "cat-devops"
   },
   {
     "id": "mod-cybersecurity-basic",
@@ -475,8 +475,8 @@
       "XSS防御",
       "安全加固"
     ],
-    "url": "/module/module-cybersecurity-basic",
-    "relatedModules": []
+    "url": "/modules/module-cybersecurity-basic",
+    "category": "cat-cs-core"
   },
   {
     "id": "mod-machine-learning-basic",
@@ -493,8 +493,8 @@
       "回归",
       "聚类"
     ],
-    "url": "/module/module-machine-learning-basic",
-    "relatedModules": []
+    "url": "/modules/module-machine-learning-basic",
+    "category": "cat-ai-ml"
   },
   {
     "id": "mod-deep-learning-basic",
@@ -511,8 +511,8 @@
       "反向传播",
       "模型训练"
     ],
-    "url": "/module/module-deep-learning-basic",
-    "relatedModules": []
+    "url": "/modules/module-deep-learning-basic",
+    "category": "cat-ai-ml"
   },
   {
     "id": "mod-llm-application",
@@ -529,8 +529,8 @@
       "AI应用",
       "向量数据库"
     ],
-    "url": "/module/module-llm-application",
-    "relatedModules": []
+    "url": "/modules/module-llm-application",
+    "category": "cat-ai-ml"
   },
   {
     "id": "mod-data-engineering-etl",
@@ -547,8 +547,8 @@
       "数据管道",
       "数据治理"
     ],
-    "url": "/module/module-data-engineering-etl",
-    "relatedModules": []
+    "url": "/modules/module-data-engineering-etl",
+    "category": "cat-data"
   },
   {
     "id": "mod-data-warehouse-bi",
@@ -565,8 +565,8 @@
       "数据看板",
       "SQL分析"
     ],
-    "url": "/module/module-data-warehouse-bi",
-    "relatedModules": []
+    "url": "/modules/module-data-warehouse-bi",
+    "category": "cat-data"
   },
   {
     "id": "mod-big-data-spark",
@@ -583,8 +583,8 @@
       "PySpark",
       "数据平台"
     ],
-    "url": "/module/module-big-data-spark",
-    "relatedModules": []
+    "url": "/modules/module-big-data-spark",
+    "category": "cat-data"
   },
   {
     "id": "mod-discrete-math",
@@ -601,8 +601,8 @@
       "组合计数",
       "证明"
     ],
-    "url": "/module/module-discrete-math",
-    "relatedModules": []
+    "url": "/modules/module-discrete-math",
+    "category": "cat-math"
   },
   {
     "id": "mod-software-engineering",
@@ -619,8 +619,8 @@
       "软件质量",
       "课程设计"
     ],
-    "url": "/module/module-software-engineering",
-    "relatedModules": []
+    "url": "/modules/module-software-engineering",
+    "category": "cat-soft"
   },
   {
     "id": "mod-compiler-principles",
@@ -637,8 +637,8 @@
       "中间代码",
       "符号表"
     ],
-    "url": "/module/module-compiler-principles",
-    "relatedModules": []
+    "url": "/modules/module-compiler-principles",
+    "category": "cat-cs-core"
   },
   {
     "id": "mod-android-kotlin",
@@ -655,8 +655,8 @@
       "RecyclerView",
       "App开发"
     ],
-    "url": "/module/module-android-kotlin",
-    "relatedModules": []
+    "url": "/modules/module-android-kotlin",
+    "category": "cat-programming"
   },
   {
     "id": "mod-flutter-basic",
@@ -673,8 +673,8 @@
       "路由",
       "项目实战"
     ],
-    "url": "/module/module-flutter-basic",
-    "relatedModules": []
+    "url": "/modules/module-flutter-basic",
+    "category": "cat-frontend"
   },
   {
     "id": "mod-ui-ux-design",
@@ -691,14 +691,14 @@
       "用户研究",
       "作品集"
     ],
-    "url": "/module/module-ui-ux-design",
-    "relatedModules": []
+    "url": "/modules/module-ui-ux-design",
+    "category": "cat-product-design"
   },
   {
     "id": "mod-kubernetes-basic",
     "type": "module",
     "title": "Kubernetes与容器编排基础",
-    "summary": "面向Docker、Linux、云计算和后端部署学习者的Kubernetes、Pod、Deployment、Service、Ingress、ConfigMap、Secret、Volume、Namespace、Helm、日志排错与云原生项目部署训练模块。",
+    "summary": "面向有 Docker 或 Linux 基础的学习者，练习 Pod、Deployment、Service 与 Ingress 的使用，以及配置管理、存储和部署排错。",
     "tags": [
       "Kubernetes",
       "K8s",
@@ -709,8 +709,8 @@
       "Service",
       "Helm"
     ],
-    "url": "/module/module-kubernetes-basic",
-    "relatedModules": []
+    "url": "/modules/module-kubernetes-basic",
+    "category": "cat-devops"
   },
   {
     "id": "mod-nginx-webserver",
@@ -727,8 +727,8 @@
       "缓存",
       "故障排查"
     ],
-    "url": "/module/module-nginx-webserver",
-    "relatedModules": []
+    "url": "/modules/module-nginx-webserver",
+    "category": "cat-backend"
   },
   {
     "id": "mod-redis-cache",
@@ -745,8 +745,8 @@
       "缓存雪崩",
       "性能优化"
     ],
-    "url": "/module/module-redis-cache",
-    "relatedModules": []
+    "url": "/modules/module-redis-cache",
+    "category": "cat-backend"
   },
   {
     "id": "mod-system-design-basic",
@@ -763,8 +763,8 @@
       "限流熔断",
       "面试"
     ],
-    "url": "/module/module-system-design-basic",
-    "relatedModules": []
+    "url": "/modules/module-system-design-basic",
+    "category": "cat-backend"
   },
   {
     "id": "mod-microservices-architecture",
@@ -781,8 +781,8 @@
       "分布式事务",
       "后端架构"
     ],
-    "url": "/module/module-microservices-architecture",
-    "relatedModules": []
+    "url": "/modules/module-microservices-architecture",
+    "category": "cat-backend"
   },
   {
     "id": "mod-message-queue-kafka",
@@ -799,8 +799,8 @@
       "幂等",
       "分布式架构"
     ],
-    "url": "/module/module-message-queue-kafka",
-    "relatedModules": []
+    "url": "/modules/module-message-queue-kafka",
+    "category": "cat-backend"
   },
   {
     "id": "mod-distributed-systems",
@@ -817,8 +817,8 @@
       "服务发现",
       "高可用"
     ],
-    "url": "/module/module-distributed-systems",
-    "relatedModules": []
+    "url": "/modules/module-distributed-systems",
+    "category": "cat-backend"
   },
   {
     "id": "mod-go-backend",
@@ -835,8 +835,8 @@
       "云原生",
       "项目实战"
     ],
-    "url": "/module/module-go-backend",
-    "relatedModules": []
+    "url": "/modules/module-go-backend",
+    "category": "cat-backend"
   },
   {
     "id": "mod-observability-sre",
@@ -853,8 +853,8 @@
       "SLO",
       "故障排查"
     ],
-    "url": "/module/module-observability-sre",
-    "relatedModules": []
+    "url": "/modules/module-observability-sre",
+    "category": "cat-devops"
   },
   {
     "id": "mod-cpp-modern",
@@ -871,8 +871,8 @@
       "多线程",
       "CMake"
     ],
-    "url": "/module/module-cpp-modern",
-    "relatedModules": []
+    "url": "/modules/module-cpp-modern",
+    "category": "cat-programming"
   },
   {
     "id": "mod-rust-basic",
@@ -889,8 +889,8 @@
       "并发",
       "异步"
     ],
-    "url": "/module/module-rust-basic",
-    "relatedModules": []
+    "url": "/modules/module-rust-basic",
+    "category": "cat-programming"
   },
   {
     "id": "mod-embedded-iot",
@@ -907,8 +907,8 @@
       "RTOS",
       "MQTT"
     ],
-    "url": "/module/module-embedded-iot",
-    "relatedModules": []
+    "url": "/modules/module-embedded-iot",
+    "category": "cat-hardware"
   },
   {
     "id": "mod-cs-career-interview",
@@ -925,8 +925,8 @@
       "算法面试",
       "HR面试"
     ],
-    "url": "/module/module-cs-career-interview",
-    "relatedModules": []
+    "url": "/modules/module-cs-career-interview",
+    "category": "cat-career"
   },
   {
     "id": "mod-open-source-portfolio",
@@ -943,8 +943,8 @@
       "GitHub Pages",
       "项目展示"
     ],
-    "url": "/module/module-open-source-portfolio",
-    "relatedModules": []
+    "url": "/modules/module-open-source-portfolio",
+    "category": "cat-career"
   },
   {
     "id": "mod-technical-writing-docs",
@@ -961,8 +961,8 @@
       "知识库",
       "技术表达"
     ],
-    "url": "/module/module-technical-writing-docs",
-    "relatedModules": []
+    "url": "/modules/module-technical-writing-docs",
+    "category": "cat-soft"
   },
   {
     "id": "mod-learning-methods",
@@ -979,8 +979,8 @@
       "学习路线",
       "个人知识库"
     ],
-    "url": "/module/module-learning-methods",
-    "relatedModules": []
+    "url": "/modules/module-learning-methods",
+    "category": "cat-learning-growth"
   },
   {
     "id": "mod-personal-productivity",
@@ -997,8 +997,8 @@
       "复盘",
       "自我规划"
     ],
-    "url": "/module/module-personal-productivity",
-    "relatedModules": []
+    "url": "/modules/module-personal-productivity",
+    "category": "cat-learning-growth"
   },
   {
     "id": "mod-information-literacy",
@@ -1015,8 +1015,8 @@
       "引用规范",
       "调研报告"
     ],
-    "url": "/module/module-information-literacy",
-    "relatedModules": []
+    "url": "/modules/module-information-literacy",
+    "category": "cat-soft"
   },
   {
     "id": "mod-capstone-projects",
@@ -1033,8 +1033,8 @@
       "部署上线",
       "项目答辩"
     ],
-    "url": "/module/module-capstone-projects",
-    "relatedModules": []
+    "url": "/modules/module-capstone-projects",
+    "category": "cat-project-lab"
   },
   {
     "id": "mod-roadmap-navigator",
@@ -1051,8 +1051,8 @@
       "学习路径",
       "能力评估"
     ],
-    "url": "/module/module-roadmap-navigator",
-    "relatedModules": []
+    "url": "/modules/module-roadmap-navigator",
+    "category": "cat-learning-growth"
   },
   {
     "id": "mod-ai-learning-assistant",
@@ -1069,8 +1069,8 @@
       "事实核查",
       "学习工作流"
     ],
-    "url": "/module/module-ai-learning-assistant",
-    "relatedModules": []
+    "url": "/modules/module-ai-learning-assistant",
+    "category": "cat-ai-ml"
   },
   {
     "id": "cat-frontend",
@@ -1080,8 +1080,14 @@
     "tags": [
       "前端开发"
     ],
-    "url": "/category/frontend",
-    "relatedModules": []
+    "url": "/modules?category=cat-frontend",
+    "relatedModules": [
+      "module-frontend-dev",
+      "module-react-basic",
+      "module-typescript-basic",
+      "module-vue-basic",
+      "module-flutter-basic"
+    ]
   },
   {
     "id": "cat-backend",
@@ -1091,8 +1097,19 @@
     "tags": [
       "后端开发"
     ],
-    "url": "/category/backend",
-    "relatedModules": []
+    "url": "/modules?category=cat-backend",
+    "relatedModules": [
+      "module-database-sql",
+      "module-spring-boot",
+      "module-node-express",
+      "module-nginx-webserver",
+      "module-redis-cache",
+      "module-system-design-basic",
+      "module-microservices-architecture",
+      "module-message-queue-kafka",
+      "module-distributed-systems",
+      "module-go-backend"
+    ]
   },
   {
     "id": "cat-devops",
@@ -1102,8 +1119,15 @@
     "tags": [
       "DevOps"
     ],
-    "url": "/category/devops",
-    "relatedModules": []
+    "url": "/modules?category=cat-devops",
+    "relatedModules": [
+      "module-linux-shell",
+      "module-git-github",
+      "module-docker-devops",
+      "module-cloud-computing-basic",
+      "module-kubernetes-basic",
+      "module-observability-sre"
+    ]
   },
   {
     "id": "cat-ai-ml",
@@ -1113,8 +1137,13 @@
     "tags": [
       "AI 与机器学习"
     ],
-    "url": "/category/ai-ml",
-    "relatedModules": []
+    "url": "/modules?category=cat-ai-ml",
+    "relatedModules": [
+      "module-machine-learning-basic",
+      "module-deep-learning-basic",
+      "module-llm-application",
+      "module-ai-learning-assistant"
+    ]
   },
   {
     "id": "cat-soft",
@@ -1124,8 +1153,12 @@
     "tags": [
       "软技能与协作"
     ],
-    "url": "/category/soft-skills",
-    "relatedModules": []
+    "url": "/modules?category=cat-soft",
+    "relatedModules": [
+      "module-software-engineering",
+      "module-technical-writing-docs",
+      "module-information-literacy"
+    ]
   },
   {
     "id": "cat-hardware",
@@ -1135,8 +1168,11 @@
     "tags": [
       "硬件与数字系统"
     ],
-    "url": "/category/hardware",
-    "relatedModules": []
+    "url": "/modules?category=cat-hardware",
+    "relatedModules": [
+      "module-digital-logic",
+      "module-embedded-iot"
+    ]
   },
   {
     "id": "cat-programming",
@@ -1146,8 +1182,15 @@
     "tags": [
       "编程语言"
     ],
-    "url": "/category/programming",
-    "relatedModules": []
+    "url": "/modules?category=cat-programming",
+    "relatedModules": [
+      "module-python-basic",
+      "module-c-programming",
+      "module-java-basic",
+      "module-android-kotlin",
+      "module-cpp-modern",
+      "module-rust-basic"
+    ]
   },
   {
     "id": "cat-language-exam",
@@ -1157,8 +1200,10 @@
     "tags": [
       "语言与考试"
     ],
-    "url": "/category/language-exam",
-    "relatedModules": []
+    "url": "/modules?category=cat-language-exam",
+    "relatedModules": [
+      "module-english-cet4"
+    ]
   },
   {
     "id": "cat-data",
@@ -1168,8 +1213,13 @@
     "tags": [
       "数据与分析"
     ],
-    "url": "/category/data",
-    "relatedModules": []
+    "url": "/modules?category=cat-data",
+    "relatedModules": [
+      "module-data-analyst",
+      "module-data-engineering-etl",
+      "module-data-warehouse-bi",
+      "module-big-data-spark"
+    ]
   },
   {
     "id": "cat-math",
@@ -1179,8 +1229,13 @@
     "tags": [
       "数学与基础课"
     ],
-    "url": "/category/math",
-    "relatedModules": []
+    "url": "/modules?category=cat-math",
+    "relatedModules": [
+      "module-higher-math",
+      "module-linear-algebra",
+      "module-probability-statistics",
+      "module-discrete-math"
+    ]
   },
   {
     "id": "cat-cs-core",
@@ -1190,8 +1245,16 @@
     "tags": [
       "计算机专业基础"
     ],
-    "url": "/category/cs-core",
-    "relatedModules": []
+    "url": "/modules?category=cat-cs-core",
+    "relatedModules": [
+      "module-algorithm-interview",
+      "module-computer-organization",
+      "module-operating-system",
+      "module-computer-network",
+      "module-software-testing",
+      "module-cybersecurity-basic",
+      "module-compiler-principles"
+    ]
   },
   {
     "id": "cat-product-design",
@@ -1201,8 +1264,11 @@
     "tags": [
       "产品与设计"
     ],
-    "url": "/category/product-design",
-    "relatedModules": []
+    "url": "/modules?category=cat-product-design",
+    "relatedModules": [
+      "module-ai-product-manager",
+      "module-ui-ux-design"
+    ]
   },
   {
     "id": "cat-career",
@@ -1212,8 +1278,11 @@
     "tags": [
       "职业发展与作品集"
     ],
-    "url": "/category/career",
-    "relatedModules": []
+    "url": "/modules?category=cat-career",
+    "relatedModules": [
+      "module-cs-career-interview",
+      "module-open-source-portfolio"
+    ]
   },
   {
     "id": "cat-learning-growth",
@@ -1223,8 +1292,12 @@
     "tags": [
       "学习能力与个人成长"
     ],
-    "url": "/category/learning-growth",
-    "relatedModules": []
+    "url": "/modules?category=cat-learning-growth",
+    "relatedModules": [
+      "module-learning-methods",
+      "module-personal-productivity",
+      "module-roadmap-navigator"
+    ]
   },
   {
     "id": "cat-project-lab",
@@ -1234,8 +1307,10 @@
     "tags": [
       "综合项目与实战实验室"
     ],
-    "url": "/category/project-lab",
-    "relatedModules": []
+    "url": "/modules?category=cat-project-lab",
+    "relatedModules": [
+      "module-capstone-projects"
+    ]
   },
   {
     "id": "zero-to-programmer",
@@ -1246,13 +1321,13 @@
       "学习路线",
       "beginner"
     ],
-    "url": "/learning-path/zero-to-programmer",
+    "url": "/paths#zero-to-programmer",
     "relatedModules": [
-      "module-python-basic",
-      "module-c-programming",
-      "module-git-github",
-      "module-linux-shell",
-      "module-algorithm-interview"
+      "mod-python-basic",
+      "mod-c-programming",
+      "mod-git-github",
+      "mod-linux-shell",
+      "mod-algorithm-interview"
     ]
   },
   {
@@ -1264,13 +1339,13 @@
       "学习路线",
       "intermediate"
     ],
-    "url": "/learning-path/frontend-developer",
+    "url": "/paths#frontend-developer",
     "relatedModules": [
-      "module-frontend-dev",
-      "module-typescript-basic",
-      "module-react-basic",
-      "module-vue-basic",
-      "module-nginx-webserver"
+      "mod-frontend-dev",
+      "mod-typescript-basic",
+      "mod-react-basic",
+      "mod-vue-basic",
+      "mod-nginx-webserver"
     ]
   },
   {
@@ -1282,15 +1357,15 @@
       "学习路线",
       "advanced"
     ],
-    "url": "/learning-path/java-backend",
+    "url": "/paths#java-backend",
     "relatedModules": [
-      "module-java-basic",
-      "module-spring-boot",
-      "module-database-sql",
-      "module-redis-cache",
-      "module-docker-devops",
-      "module-kubernetes-basic",
-      "module-microservices-architecture"
+      "mod-java-basic",
+      "mod-spring-boot",
+      "mod-database-sql",
+      "mod-redis-cache",
+      "mod-docker-devops",
+      "mod-kubernetes-basic",
+      "mod-microservices-architecture"
     ]
   },
   {
@@ -1302,14 +1377,14 @@
       "学习路线",
       "advanced"
     ],
-    "url": "/learning-path/go-backend",
+    "url": "/paths#go-backend",
     "relatedModules": [
-      "module-go-backend",
-      "module-database-sql",
-      "module-redis-cache",
-      "module-docker-devops",
-      "module-kubernetes-basic",
-      "module-observability-sre"
+      "mod-go-backend",
+      "mod-database-sql",
+      "mod-redis-cache",
+      "mod-docker-devops",
+      "mod-kubernetes-basic",
+      "mod-observability-sre"
     ]
   },
   {
@@ -1321,14 +1396,14 @@
       "学习路线",
       "intermediate"
     ],
-    "url": "/learning-path/python-data",
+    "url": "/paths#python-data",
     "relatedModules": [
-      "module-python-basic",
-      "module-data-analyst",
-      "module-higher-math",
-      "module-probability-statistics",
-      "module-database-sql",
-      "module-data-engineering-etl"
+      "mod-python-basic",
+      "mod-data-analyst",
+      "mod-higher-math",
+      "mod-probability-statistics",
+      "mod-database-sql",
+      "mod-data-engineering-etl"
     ]
   },
   {
@@ -1340,15 +1415,15 @@
       "学习路线",
       "advanced"
     ],
-    "url": "/learning-path/ai-llm",
+    "url": "/paths#ai-llm",
     "relatedModules": [
-      "module-python-basic",
-      "module-linear-algebra",
-      "module-probability-statistics",
-      "module-machine-learning-basic",
-      "module-deep-learning-basic",
-      "module-llm-application",
-      "module-ai-product-manager"
+      "mod-python-basic",
+      "mod-linear-algebra",
+      "mod-probability-statistics",
+      "mod-machine-learning-basic",
+      "mod-deep-learning-basic",
+      "mod-llm-application",
+      "mod-ai-product-manager"
     ]
   },
   {
@@ -1360,17 +1435,17 @@
       "学习路线",
       "advanced"
     ],
-    "url": "/learning-path/cs-core",
+    "url": "/paths#cs-core",
     "relatedModules": [
-      "module-c-programming",
-      "module-computer-organization",
-      "module-operating-system",
-      "module-computer-network",
-      "module-database-sql",
-      "module-discrete-math",
-      "module-compiler-principles",
-      "module-software-engineering",
-      "module-system-design-basic"
+      "mod-c-programming",
+      "mod-computer-organization",
+      "mod-operating-system",
+      "mod-computer-network",
+      "mod-database-sql",
+      "mod-discrete-math",
+      "mod-compiler-principles",
+      "mod-software-engineering",
+      "mod-system-design-basic"
     ]
   },
   {
@@ -1382,15 +1457,15 @@
       "学习路线",
       "advanced"
     ],
-    "url": "/learning-path/devops-cn",
+    "url": "/paths#devops-cn",
     "relatedModules": [
-      "module-linux-shell",
-      "module-git-github",
-      "module-docker-devops",
-      "module-kubernetes-basic",
-      "module-nginx-webserver",
-      "module-cloud-computing-basic",
-      "module-observability-sre"
+      "mod-linux-shell",
+      "mod-git-github",
+      "mod-docker-devops",
+      "mod-kubernetes-basic",
+      "mod-nginx-webserver",
+      "mod-cloud-computing-basic",
+      "mod-observability-sre"
     ]
   },
   {
@@ -1402,14 +1477,14 @@
       "学习路线",
       "intermediate"
     ],
-    "url": "/learning-path/career-prep",
+    "url": "/paths#career-prep",
     "relatedModules": [
-      "module-cs-career-interview",
-      "module-open-source-portfolio",
-      "module-technical-writing-docs",
-      "module-algorithm-interview",
-      "module-system-design-basic",
-      "module-capstone-projects"
+      "mod-cs-career-interview",
+      "mod-open-source-portfolio",
+      "mod-technical-writing-docs",
+      "mod-algorithm-interview",
+      "mod-system-design-basic",
+      "mod-capstone-projects"
     ]
   },
   {
@@ -1421,23 +1496,23 @@
       "学习路线",
       "advanced"
     ],
-    "url": "/learning-path/fullstack-60",
+    "url": "/paths#fullstack-60",
     "relatedModules": [
-      "module-python-basic",
-      "module-c-programming",
-      "module-frontend-dev",
-      "module-react-basic",
-      "module-java-basic",
-      "module-go-backend",
-      "module-database-sql",
-      "module-operating-system",
-      "module-computer-network",
-      "module-machine-learning-basic",
-      "module-docker-devops",
-      "module-kubernetes-basic",
-      "module-system-design-basic",
-      "module-capstone-projects",
-      "module-roadmap-navigator"
+      "mod-python-basic",
+      "mod-c-programming",
+      "mod-frontend-dev",
+      "mod-react-basic",
+      "mod-java-basic",
+      "mod-go-backend",
+      "mod-database-sql",
+      "mod-operating-system",
+      "mod-computer-network",
+      "mod-machine-learning-basic",
+      "mod-docker-devops",
+      "mod-kubernetes-basic",
+      "mod-system-design-basic",
+      "mod-capstone-projects",
+      "mod-roadmap-navigator"
     ]
   },
   {
@@ -1448,10 +1523,11 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/frontend-dev",
+    "url": "/paths?tab=careers#frontend-dev",
     "relatedModules": [
-      "module-frontend-dev",
-      "module-react-basic"
+      "module-typescript-basic",
+      "module-vue-basic",
+      "module-ui-ux-design"
     ]
   },
   {
@@ -1462,11 +1538,11 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/java-backend",
+    "url": "/paths?tab=careers#java-backend",
     "relatedModules": [
-      "module-java-basic",
-      "module-spring-boot",
-      "module-database-sql"
+      "module-redis-cache",
+      "module-microservices-architecture",
+      "module-message-queue-kafka"
     ]
   },
   {
@@ -1477,10 +1553,12 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/go-backend",
+    "url": "/paths?tab=careers#go-backend",
     "relatedModules": [
-      "module-go-backend",
-      "module-database-sql"
+      "module-redis-cache",
+      "module-docker-devops",
+      "module-kubernetes-basic",
+      "module-observability-sre"
     ]
   },
   {
@@ -1491,13 +1569,11 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/fullstack",
+    "url": "/paths?tab=careers#fullstack",
     "relatedModules": [
-      "module-frontend-dev",
-      "module-react-basic",
-      "module-java-basic",
-      "module-go-backend",
-      "module-database-sql"
+      "module-typescript-basic",
+      "module-docker-devops",
+      "module-microservices-architecture"
     ]
   },
   {
@@ -1508,11 +1584,12 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/data-analyst",
+    "url": "/paths?tab=careers#data-analyst",
     "relatedModules": [
-      "module-python-basic",
-      "module-data-analyst",
-      "module-database-sql"
+      "module-data-engineering-etl",
+      "module-probability-statistics",
+      "module-higher-math",
+      "module-big-data-spark"
     ]
   },
   {
@@ -1523,11 +1600,11 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/data-engineer",
+    "url": "/paths?tab=careers#data-engineer",
     "relatedModules": [
-      "module-database-sql",
-      "module-data-engineering-etl",
-      "module-python-basic"
+      "module-data-warehouse-bi",
+      "module-big-data-spark",
+      "module-linux-shell"
     ]
   },
   {
@@ -1538,11 +1615,12 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/ai-developer",
+    "url": "/paths?tab=careers#ai-developer",
     "relatedModules": [
-      "module-python-basic",
-      "module-machine-learning-basic",
-      "module-deep-learning-basic"
+      "module-llm-application",
+      "module-linear-algebra",
+      "module-probability-statistics",
+      "module-data-engineering-etl"
     ]
   },
   {
@@ -1553,11 +1631,11 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/ai-pm",
+    "url": "/paths?tab=careers#ai-pm",
     "relatedModules": [
-      "module-ai-product-manager",
-      "module-machine-learning-basic",
-      "module-llm-application"
+      "module-ui-ux-design",
+      "module-data-analyst",
+      "module-deep-learning-basic"
     ]
   },
   {
@@ -1568,12 +1646,11 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/devops-sre",
+    "url": "/paths?tab=careers#devops-sre",
     "relatedModules": [
-      "module-linux-shell",
-      "module-docker-devops",
-      "module-kubernetes-basic",
-      "module-observability-sre"
+      "module-cloud-computing-basic",
+      "module-git-github",
+      "module-nginx-webserver"
     ]
   },
   {
@@ -1584,12 +1661,10 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/cybersecurity",
+    "url": "/paths?tab=careers#cybersecurity",
     "relatedModules": [
-      "module-computer-network",
-      "module-cybersecurity-basic",
-      "module-operating-system",
-      "module-linux-shell"
+      "module-observability-sre",
+      "module-database-sql"
     ]
   },
   {
@@ -1600,11 +1675,10 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/embedded-iot",
+    "url": "/paths?tab=careers#embedded-iot",
     "relatedModules": [
-      "module-c-programming",
-      "module-embedded-iot",
-      "module-computer-organization"
+      "module-digital-logic",
+      "module-linux-shell"
     ]
   },
   {
@@ -1615,11 +1689,11 @@
     "tags": [
       "职业方向"
     ],
-    "url": "/career/software-testing",
+    "url": "/paths?tab=careers#software-testing",
     "relatedModules": [
-      "module-software-testing",
-      "module-java-basic",
-      "module-database-sql"
+      "module-git-github",
+      "module-docker-devops",
+      "module-frontend-dev"
     ]
   }
 ]

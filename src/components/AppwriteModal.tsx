@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
+import { navigateTabList } from "../utils/tabNavigation";
 import { IconClose } from "./icons";
+import { useModalA11y } from "../hooks/useModalA11y";
 import {
   getCurrentUser,
   loginAnonymous,
@@ -14,9 +16,11 @@ import {
 
 interface Props {
   onClose: () => void;
+  moduleCount?: number;
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export default function AppwriteModal({ onClose }: Props) {
+export default function AppwriteModal({ onClose, moduleCount, fallbackFocusRef }: Props) {
   const [activeTab, setActiveTab] = useState<"sync" | "auth" | "config">("sync");
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -32,21 +36,7 @@ export default function AppwriteModal({ onClose }: Props) {
   // Config Inputs
   const [endpoint, setEndpoint] = useState("");
   const [projectId, setProjectId] = useState("");
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [onClose]);
+  const panelRef = useModalA11y(onClose, { fallbackFocusRef });
 
   useEffect(() => {
     fetchUser();
@@ -151,17 +141,20 @@ export default function AppwriteModal({ onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm animate-fade-in p-4" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm animate-fade-in p-4"
+      onClick={onClose}
+    >
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Appwrite 云端集成"
-        className="card w-full max-w-md p-6 relative flex flex-col gap-4"
+        aria-labelledby="appwrite-modal-title"
+        className="card w-full max-w-md p-6 relative flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
         style={{ boxShadow: "var(--shadow-lg)" }}
         onClick={(e) => e.stopPropagation()}
       >
         <button
-          ref={closeRef}
           onClick={onClose}
           className="icon-btn absolute right-4 top-4"
           type="button"
@@ -171,28 +164,38 @@ export default function AppwriteModal({ onClose }: Props) {
         </button>
 
         <div>
-          <h3 className="text-base font-semibold text-body">Appwrite 云端集成</h3>
-          <p className="text-xs text-muted mt-0.5">无缝同步全站 60 模块的学习进度与答题记录</p>
+          <h3 id="appwrite-modal-title" className="text-base font-semibold text-body">
+            Appwrite 云端集成
+          </h3>
+          <p className="text-xs text-muted mt-0.5">
+            无缝同步{moduleCount ? `全站 ${moduleCount} 个` : "全站"}模块的学习进度与答题记录
+          </p>
         </div>
 
         {/* Status Indicator */}
         <div className="flex items-center justify-between border-y border-line py-2 text-xs">
           <span className="text-subtle">当前状态</span>
           {user ? (
-            <span className="text-emerald-600 dark:text-emerald-300 font-semibold flex items-center gap-1.5">
+            <span className="text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
               {user.email ? user.email : `匿名用户 (${user.$id.slice(0, 8)}...)`}
             </span>
           ) : (
-            <span className="text-amber-600 dark:text-amber-300">未连接 / 离线模式</span>
+            <span className="text-amber-700 dark:text-amber-300 font-medium">未连接 / 离线模式</span>
           )}
         </div>
 
         {/* Tabs */}
-        <div className="flex rounded-lg bg-surface-2 p-1 border border-line text-xs">
+        <div onKeyDown={navigateTabList} role="tablist" aria-label="Appwrite 功能切换" className="flex rounded-lg bg-surface-2 p-1 border border-line text-xs">
           {([["sync", "云端同步"], ["auth", "账户验证"], ["config", "配置端点"]] as const).map(([key, label]) => (
             <button
               key={key}
+              type="button"
+              role="tab"
+              id={`appwrite-tab-${key}`}
+              aria-controls="appwrite-panel"
+              tabIndex={activeTab === key ? 0 : -1}
+              aria-selected={activeTab === key}
               onClick={() => setActiveTab(key)}
               className={`flex-1 py-1.5 rounded-md transition font-medium ${
                 activeTab === key ? "bg-accent text-white shadow-sm" : "text-muted hover:text-body"
@@ -204,14 +207,23 @@ export default function AppwriteModal({ onClose }: Props) {
         </div>
 
         {/* Feedback Messages */}
-        {errorMsg && <div className="text-xs text-rose-600 dark:text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg">{errorMsg}</div>}
-        {statusMsg && <div className="text-xs text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-lg">{statusMsg}</div>}
+        {errorMsg && (
+          <div role="alert" className="text-xs text-rose-700 dark:text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg">
+            {errorMsg}
+          </div>
+        )}
+        {statusMsg && (
+          <div role="status" className="text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-lg">
+            {statusMsg}
+          </div>
+        )}
 
+        <div id="appwrite-panel" role="tabpanel" aria-labelledby={`appwrite-tab-${activeTab}`}>
         {/* Tab 1: Sync */}
         {activeTab === "sync" && (
           <div className="space-y-3 py-1">
             <p className="text-xs text-muted leading-relaxed">
-              将本地离线缓存的 60 个模块的刷题记录、收藏真题与练习成就同步至 Appwrite 云端数据库。
+              将本地离线缓存的{moduleCount ? ` ${moduleCount} 个` : "全站"}模块的刷题记录、收藏的练习记录与练习成就同步至 Appwrite 云端数据库。
             </p>
             <div className="flex flex-col gap-2.5">
               <button
@@ -241,8 +253,11 @@ export default function AppwriteModal({ onClose }: Props) {
               <form onSubmit={handleAuthSubmit} className="space-y-3">
                 {isRegister && (
                   <div>
-                    <label className="text-[10px] text-subtle mb-1 block">昵称</label>
+                    <label htmlFor="appwrite-auth-name" className="text-xs text-muted mb-1 block">
+                      昵称
+                    </label>
                     <input
+                      id="appwrite-auth-name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -252,9 +267,13 @@ export default function AppwriteModal({ onClose }: Props) {
                   </div>
                 )}
                 <div>
-                  <label className="text-[10px] text-subtle mb-1 block">邮箱</label>
+                  <label htmlFor="appwrite-auth-email" className="text-xs text-muted mb-1 block">
+                    邮箱
+                  </label>
                   <input
+                    id="appwrite-auth-email"
                     type="email"
+                    autoComplete="username"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -263,9 +282,14 @@ export default function AppwriteModal({ onClose }: Props) {
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] text-subtle mb-1 block">密码</label>
+                  <label htmlFor="appwrite-auth-password" className="text-xs text-muted mb-1 block">
+                    密码
+                  </label>
                   <input
+                    id="appwrite-auth-password"
                     type="password"
+                    autoComplete={isRegister ? "new-password" : "current-password"}
+                    minLength={isRegister ? 8 : undefined}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -303,7 +327,7 @@ export default function AppwriteModal({ onClose }: Props) {
                   type="button"
                   onClick={handleLogout}
                   disabled={loading}
-                  className="btn-ghost text-rose-600 dark:text-rose-300 text-xs px-4 py-2"
+                  className="btn-ghost text-rose-700 dark:text-rose-300 text-xs px-4 py-2"
                 >
                   退出会话
                 </button>
@@ -316,8 +340,11 @@ export default function AppwriteModal({ onClose }: Props) {
         {activeTab === "config" && (
           <form onSubmit={handleSaveConfig} className="space-y-3">
             <div>
-              <label className="text-[10px] text-subtle mb-1 block">Appwrite Endpoint API URL</label>
+              <label htmlFor="appwrite-config-endpoint" className="text-xs text-muted mb-1 block">
+                Appwrite Endpoint API URL
+              </label>
               <input
+                id="appwrite-config-endpoint"
                 type="text"
                 required
                 value={endpoint}
@@ -327,8 +354,11 @@ export default function AppwriteModal({ onClose }: Props) {
               />
             </div>
             <div>
-              <label className="text-[10px] text-subtle mb-1 block">Appwrite Project ID</label>
+              <label htmlFor="appwrite-config-project" className="text-xs text-muted mb-1 block">
+                Appwrite Project ID
+              </label>
               <input
+                id="appwrite-config-project"
                 type="text"
                 required
                 value={projectId}
@@ -342,6 +372,7 @@ export default function AppwriteModal({ onClose }: Props) {
             </button>
           </form>
         )}
+        </div>
       </div>
     </div>
   );

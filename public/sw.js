@@ -1,68 +1,61 @@
-const CACHE_NAME = "openskill-galaxy-portal-v5";
+const scope = new URL(self.registration.scope);
+const slug = scope.pathname.split("/").filter(Boolean).pop() || "portal";
+const CACHE_PREFIX = `openskill-galaxy-${slug}-`;
+const CACHE_NAME = "openskill-galaxy-module-v8".replace("-module-", `-${slug}-`) + "-" + "__BUILD_REVISION__";
+const files = /* build:offline-files */ [];
+const assetUrls = new Set(files.map((file) => new URL(file, scope).href));
+const shellUrl = new URL("index.html", scope).href;
 
-self.addEventListener("install", () => {
-  self.skipWaiting();
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // One atomic batch keeps an interrupted release from replacing a working one.
+    await cache.addAll([...assetUrls].map((url) => new Request(url, { cache: "reload" })));
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) return caches.delete(key);
-        })
-      )
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const obsolete = keys.filter((key) => key !== CACHE_NAME && key.startsWith(CACHE_PREFIX) &&
+      /^v\d+(?:-[a-f0-9]{16})?$/.test(key.slice(CACHE_PREFIX.length)));
+    // An already-open tab may still import a chunk from the previous build.
+    const previous = obsolete.filter((key) => /-[a-f0-9]{16}$/.test(key)).pop();
+    await Promise.all(obsolete.filter((key) => key !== previous).map((key) => caches.delete(key)));
+    if (previous) {
+      const cache = await caches.open(previous);
+      const requests = await cache.keys();
+      await Promise.all(requests.filter((request) => !new URL(request.url).pathname
+        .startsWith(scope.pathname + "assets/")).map((request) => cache.delete(request)));
+    }
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET" || !files.length) return;
+  const url = new URL(request.url);
+  if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const path = url.pathname.slice(scope.pathname.length);
+  const isAppRoute = request.mode === "navigate" && !path.includes(".") &&
+    (slug !== "portal" || /^(?:$|(?:modules|paths|about)(?:\/|$))/.test(path));
 
-  const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return;
-
-  // 数据 JSON 走网络优先，内容更新即时可见；离线时回退缓存
-  const isData = url.pathname.startsWith("/data/");
-
-  e.respondWith(
-    caches.open(CACHE_NAME).then((cache) => {
-      if (isData) {
-        return fetch(e.request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              cache.put(e.request, networkResponse.clone());
-            }
-            return networkResponse;
-          })
-          .catch(() =>
-            cache.match(e.request).then(
-              (cached) =>
-                cached ||
-                new Response("Offline", { status: 503, statusText: "Service Unavailable" })
-            )
-          );
+  const isChunk = path.startsWith("assets/");
+  if (isAppRoute || isChunk || assetUrls.has(url.href)) {
+    event.respondWith((async () => {
+      const cached = await caches.match(isAppRoute ? shellUrl : request, { cacheName: CACHE_NAME });
+      if (cached) return cached;
+      if (isChunk) {
+        const previous = (await caches.keys()).find((key) => key !== CACHE_NAME &&
+          key.startsWith(CACHE_PREFIX) && /^v\d+-[a-f0-9]{16}$/.test(key.slice(CACHE_PREFIX.length)));
+        if (previous) {
+          const chunk = await caches.match(request, { cacheName: previous });
+          if (chunk) return chunk;
+        }
       }
-
-      return cache.match(e.request).then((cachedResponse) => {
-        const fetchPromise = fetch(e.request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              cache.put(e.request, networkResponse.clone());
-            }
-            return networkResponse;
-          })
-          .catch(() => null);
-
-        return (
-          cachedResponse ||
-          fetchPromise.then(
-            (r) =>
-              r ||
-              new Response("Offline", { status: 503, statusText: "Service Unavailable" })
-          )
-        );
-      });
-    })
-  );
+      return fetch(request);
+    })());
+  }
 });

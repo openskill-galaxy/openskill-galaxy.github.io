@@ -1,6 +1,8 @@
 import type {
   Module,
   LearningPath,
+  CareerPath,
+  CapabilityDimension,
   Category,
   SearchResult,
 } from "../types";
@@ -9,6 +11,8 @@ export interface SearchInput {
   modules: Module[];
   paths: LearningPath[];
   categories: Category[];
+  careers: CareerPath[];
+  capabilities: CapabilityDimension[];
 }
 
 export function buildSearchIndex(input: SearchInput): SearchResult[] {
@@ -18,6 +22,8 @@ export function buildSearchIndex(input: SearchInput): SearchResult[] {
     title: m.title,
     summary: m.summary,
     url: `/modules/${m.slug}`,
+    tags: m.tags,
+    topics: m.topics,
   }));
 
   const pathResults: SearchResult[] = input.paths.map((p) => ({
@@ -26,6 +32,7 @@ export function buildSearchIndex(input: SearchInput): SearchResult[] {
     title: p.title,
     summary: p.summary,
     url: `/paths#${p.slug}`,
+    tags: p.tags,
   }));
 
   const categoryResults: SearchResult[] = input.categories.map((c) => ({
@@ -36,8 +43,36 @@ export function buildSearchIndex(input: SearchInput): SearchResult[] {
     url: `/modules?category=${c.id}`,
   }));
 
-  return [...moduleResults, ...pathResults, ...categoryResults];
+  const careers: SearchResult[] = input.careers.map((career) => ({
+    type: "career", id: career.id, title: career.title, summary: career.summary,
+    url: `/paths?tab=careers#${career.id}`,
+  }));
+  const capabilities: SearchResult[] = input.capabilities.map((capability) => ({
+    type: "capability", id: capability.id, title: capability.name, summary: capability.description,
+    url: `/paths?tab=capabilities#${capability.id}`,
+  }));
+  return [...moduleResults, ...pathResults, ...categoryResults, ...careers, ...capabilities];
 }
+
+const TYPE_BONUS: Record<SearchResult["type"], number> = {
+  module: 4,
+  path: 3,
+  category: 3,
+  career: 3,
+  capability: 3,
+  lesson: 1,
+  question: 0,
+};
+
+const TYPE_PRIORITY: Record<SearchResult["type"], number> = {
+  module: 5,
+  path: 4,
+  category: 3,
+  career: 3,
+  capability: 3,
+  lesson: 2,
+  question: 1,
+};
 
 export function search(
   index: SearchResult[],
@@ -49,18 +84,53 @@ export function search(
   const tokens = q.split(/\s+/).filter(Boolean);
 
   const scored = index.map((item) => {
-    const haystack = `${item.title} ${item.summary}`.toLowerCase();
-    let score = 0;
+    const titleLower = item.title.toLowerCase();
+    const tagsLower = item.tags ? item.tags.map((tag) => tag.toLowerCase()) : [];
+    const topicsLower = item.topics ? item.topics.map((topic) => topic.toLowerCase()) : [];
+    const moduleTitleLower = item.moduleTitle ? item.moduleTitle.toLowerCase() : "";
+    const summaryLower = (item.summary || "").toLowerCase();
+
+    let baseScore = 0;
+    let matchedTokens = 0;
+
     for (const t of tokens) {
-      if (item.title.toLowerCase().includes(t)) score += 3;
-      if (haystack.includes(t)) score += 1;
+      let tokenMatched = false;
+      if (titleLower.includes(t)) {
+        baseScore += titleLower === t ? 8 : 6;
+        tokenMatched = true;
+      }
+      if (tagsLower.length > 0 && tagsLower.some((tag) => tag.includes(t))) {
+        baseScore += tagsLower.some((tag) => tag === t) ? 7 : 5;
+        tokenMatched = true;
+      }
+      if (topicsLower.length > 0 && topicsLower.some((topic) => topic.includes(t))) {
+        baseScore += topicsLower.some((topic) => topic === t) ? 4 : 3;
+        tokenMatched = true;
+      }
+      if (moduleTitleLower && moduleTitleLower.includes(t)) {
+        baseScore += 2;
+        tokenMatched = true;
+      }
+      if (summaryLower.includes(t)) {
+        baseScore += 1;
+        tokenMatched = true;
+      }
+      if (tokenMatched) matchedTokens++;
     }
+
+    if (baseScore === 0) return { item, score: 0 };
+
+    const allTokensBonus = tokens.length > 1 && matchedTokens === tokens.length ? 6 : 0;
+    const score = baseScore + matchedTokens * 2 + allTokensBonus + (TYPE_BONUS[item.type] ?? 0);
     return { item, score };
   });
 
   return scored
     .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return (TYPE_PRIORITY[b.item.type] ?? 0) - (TYPE_PRIORITY[a.item.type] ?? 0);
+    })
     .slice(0, limit)
     .map((s) => s.item);
 }

@@ -1,18 +1,17 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import HomePage from "./pages/HomePage";
-import ModulesPage from "./pages/ModulesPage";
-import ModuleDetailPage from "./pages/ModuleDetailPage";
-import LearningPathsPage from "./pages/LearningPathsPage";
-import AboutPage from "./pages/AboutPage";
+
+const ModulesPage = lazy(() => import("./pages/ModulesPage"));
+const ModuleDetailPage = lazy(() => import("./pages/ModuleDetailPage"));
+const LearningPathsPage = lazy(() => import("./pages/LearningPathsPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    // 带锚点的跳转（如 /paths#slug）交由页面自身处理滚动
     if (!hash) {
-      // body 因 height:100% + overflow-y:auto 可能是实际滚动容器
       window.scrollTo(0, 0);
       document.body.scrollTo(0, 0);
     }
@@ -20,19 +19,29 @@ function ScrollToTop() {
   return null;
 }
 
+function RouteFallback() {
+  return (
+    <div className="flex items-center justify-center py-24" role="status" aria-label="页面加载中">
+      <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-indigo-600 dark:border-slate-700 dark:border-t-indigo-400" />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
       <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/modules" element={<ModulesPage />} />
-          <Route path="/modules/:slug" element={<ModuleDetailPage />} />
-          <Route path="/paths" element={<LearningPathsPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/modules" element={<ModulesPage />} />
+            <Route path="/modules/:slug" element={<ModuleDetailPage />} />
+            <Route path="/paths" element={<LearningPathsPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </Layout>
     </BrowserRouter>
   );

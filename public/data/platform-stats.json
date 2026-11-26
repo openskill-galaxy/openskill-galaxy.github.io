@@ -1,15 +1,15 @@
 {
   "moduleCount": 60,
-  "totalCourses": 846,
-  "totalLessons": 11084,
-  "totalKnowledgePoints": 48885,
-  "totalQuestions": 220100,
-  "totalExams": 6030,
-  "totalCases": 15620,
-  "totalRoutes": 2073,
-  "totalTags": 29587,
-  "totalGlossary": 22440,
-  "totalFaqs": 12585,
-  "totalSearchIndexEntries": 306317,
-  "lastUpdated": "2026-07-03T12:00:00.000Z"
+  "totalCourses": 189,
+  "totalLessons": 378,
+  "totalKnowledgePoints": 3821,
+  "totalQuestions": 1468,
+  "totalExams": 180,
+  "totalCases": 95,
+  "totalRoutes": 120,
+  "totalTags": 18509,
+  "totalGlossary": 1675,
+  "totalFaqs": 1195,
+  "totalSearchIndexEntries": 8941,
+  "lastUpdated": "2026-11-26T09:16:04.916Z"
 }

@@ -1,100 +1,116 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { SearchResult } from "../types";
+import type { Module, SearchResult } from "../types";
 import { buildSearchIndex, search } from "../search/search";
-import { loadAll } from "../data/loaders";
+import { loadAll, loadGlobalSearchIndex, loadCareerPaths, loadCapabilityMap } from "../data/loaders";
 import { IconSearch } from "./icons";
 
 export default function SearchBox() {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [index, setIndex] = useState<SearchResult[]>([]);
+  const [metaIndex, setMetaIndex] = useState<SearchResult[]>([]);
+  const [globalResults, setGlobalResults] = useState<SearchResult[]>([]);
+  const [loadingGlobal, setLoadingGlobal] = useState(false);
+  const [globalError, setGlobalError] = useState(false);
+
   const navigate = useNavigate();
-  const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const globalLoadedRef = useRef(false);
+  const globalLoadingRef = useRef(false);
+  const globalErrorRef = useRef(false);
+  const unmountedRef = useRef(false);
 
   useEffect(() => {
-    let cancelled = false;
-    Promise.all([
-      loadAll(),
-      fetch("/data/global-search-index.json")
-        .then((res) => res.json())
-        .catch(() => [] as any[])
-    ])
-      .then(([data, globalItems]) => {
-        if (!cancelled) {
-          const metaIndex = buildSearchIndex({
-            modules: data.modules,
-            paths: data.paths,
-            categories: data.categories,
-          });
-
-          const formattedGlobal = (globalItems || []).flatMap((item: any) => {
-            // 索引里的 moduleSlug 与 modules.json 的 slug 不一致，用条目 id 前缀匹配模块 id
-            const mod =
-              data.modules
-                .filter((m) => typeof item.id === "string" && item.id.startsWith(m.id + "-"))
-                .sort((a, b) => b.id.length - a.id.length)[0] ||
-              data.modules.find((m) => m.slug === item.moduleSlug);
-            if (!mod || !mod.url) return [];
-            const cleanUrl = mod.url.endsWith("/") ? mod.url : mod.url + "/";
-            const pagePath = item.type === "question" ? `/questions/${item.slug}` : `/lessons/${item.slug}`;
-            return [{
-              type: item.type as any,
-              id: item.id,
-              title: item.title,
-              summary: item.summary,
-              url: `${cleanUrl}?page=${encodeURIComponent(pagePath)}`,
-              moduleTitle: item.moduleTitle,
-            }];
-          });
-
-          setIndex([...metaIndex, ...formattedGlobal]);
-        }
+    unmountedRef.current = false;
+    Promise.all([loadAll(), loadCareerPaths(), loadCapabilityMap()])
+      .then(([data, careers, capabilities]) => {
+        if (!unmountedRef.current) setMetaIndex(buildSearchIndex({ ...data, careers, capabilities }));
       })
       .catch(() => {});
     return () => {
-      cancelled = true;
+      unmountedRef.current = true;
     };
   }, []);
 
-  useEffect(() => {
-    setResults(search(index, query, 8));
-    setOpen(query.trim().length > 0);
-    setActiveIndex(-1);
-  }, [query, index]);
+  async function ensureGlobalIndex() {
+    if (globalLoadedRef.current || globalLoadingRef.current) return;
+    globalLoadingRef.current = true;
+    globalErrorRef.current = false;
+    setLoadingGlobal(true);
+    setGlobalError(false);
+    try {
+      const [data, globalItems] = await Promise.all([
+        loadAll(),
+        loadGlobalSearchIndex(),
+      ]);
+      if (unmountedRef.current) return;
 
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (boxRef.current && !boxRef.current.contains(e.target as Node)) {
-        setOpen(false);
+      const modBySlug = new Map<string, Module>(data.modules.map((m) => [m.slug, m]));
+      const modByIdSorted = [...data.modules].sort((a, b) => b.id.length - a.id.length);
+
+      const formatted: SearchResult[] = (globalItems || []).flatMap((item) => {
+        const mod =
+          (item.moduleSlug ? modBySlug.get(item.moduleSlug) : undefined) ||
+          modByIdSorted.find((m) => typeof item.id === "string" && item.id.startsWith(m.id + "-"));
+        if (!mod || !mod.url) return [];
+        const cleanUrl = mod.url.endsWith("/") ? mod.url : mod.url + "/";
+        const pagePath =
+          item.type === "question" ? `/questions/${item.slug}` : `/lessons/${item.slug}`;
+        return [
+          {
+            type: item.type,
+            id: item.id,
+            title: item.title,
+            summary: item.summary,
+            url: `${cleanUrl}?page=${encodeURIComponent(pagePath)}`,
+            moduleTitle: item.moduleTitle || mod.title,
+          },
+        ];
+      });
+
+      globalLoadedRef.current = true;
+      globalErrorRef.current = false;
+      setGlobalResults(formatted);
+    } catch {
+      globalErrorRef.current = true;
+      if (!unmountedRef.current) {
+        setGlobalError(true);
+      }
+    } finally {
+      globalLoadingRef.current = false;
+      if (!unmountedRef.current) {
+        setLoadingGlobal(false);
       }
     }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
+  }
+
+  const results = useMemo(
+    () => search([...metaIndex, ...globalResults], query, 8),
+    [metaIndex, globalResults, query]
+  );
 
   useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+    function handleShortcut(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !document.querySelector('[aria-modal="true"]')) {
         e.preventDefault();
         inputRef.current?.focus();
       }
-      if (e.key === "Escape") {
-        setOpen(false);
-        inputRef.current?.blur();
-      }
     }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleShortcut);
+    return () => document.removeEventListener("keydown", handleShortcut);
   }, []);
+
+  useEffect(() => {
+    if (open && activeIndex >= 0) {
+      document.getElementById(`portal-search-option-${activeIndex}`)?.scrollIntoView({ block: "nearest" });
+    }
+  }, [open, activeIndex]);
 
   function go(r: SearchResult) {
     setQuery("");
     setOpen(false);
-    if (r.url.startsWith("/")) {
+    if (r.type !== "lesson" && r.type !== "question") {
       navigate(r.url);
     } else {
       window.location.href = r.url;
@@ -106,67 +122,120 @@ export default function SearchBox() {
     path: "路径",
     category: "分类",
     lesson: "课时",
-    question: "测试",
+    career: "职业",
+    capability: "能力",
+    question: "测试题",
   };
 
   const typeColor: Record<SearchResult["type"], string> = {
     module: "bg-accent-soft text-brand",
-    path: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-300",
-    category: "bg-violet-500/10 text-violet-600 dark:text-violet-300",
-    lesson: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
-    question: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
+    path: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+    category: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    lesson: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    career: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+    capability: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    question: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
   };
 
+  const dropdownClass =
+    "fixed inset-x-4 top-[4.5rem] z-40 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[440px] sm:max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-surface backdrop-blur-xl shadow-[var(--shadow-lg)] overflow-hidden";
+
   return (
-    <div ref={boxRef} className="relative">
+    <div className="relative">
       <div className="relative flex items-center">
         <input
           ref={inputRef}
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onFocus={() => {
+            void ensureGlobalIndex();
+            if (query.trim().length > 0) setOpen(true);
+          }}
+          onClick={() => setOpen(Boolean(query.trim()))}
+          onChange={(e) => {
+            if (
+              !globalLoadedRef.current &&
+              !globalLoadingRef.current &&
+              !globalError &&
+              !globalErrorRef.current
+            ) {
+              void ensureGlobalIndex();
+            }
+            setQuery(e.target.value);
+            setOpen(Boolean(e.target.value.trim()));
+            setActiveIndex(-1);
+          }}
+          onBlur={() => {
+            setOpen(false);
+            setActiveIndex(-1);
+          }}
           onKeyDown={(e) => {
-            if (!open || results.length === 0) return;
+            if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+            if (e.key === "Escape" && open) {
+              e.preventDefault();
+              setOpen(false);
+              setActiveIndex(-1);
+              return;
+            }
+            if (results.length === 0) return;
             if (e.key === "ArrowDown") {
               e.preventDefault();
+              setOpen(true);
               setActiveIndex((i) => (i + 1) % results.length);
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
+              setOpen(true);
               setActiveIndex((i) => (i <= 0 ? results.length - 1 : i - 1));
-            } else if (e.key === "Enter" && activeIndex >= 0 && activeIndex < results.length) {
+            } else if (e.key === "Enter" && open) {
               e.preventDefault();
-              go(results[activeIndex]);
+              go(results[activeIndex] ?? results[0]);
             }
           }}
-          placeholder="搜索模块、课时…"
+          placeholder="搜全站"
           role="combobox"
           aria-expanded={open && results.length > 0}
-          aria-controls="portal-search-results"
-          aria-activedescendant={activeIndex >= 0 ? `portal-search-option-${activeIndex}` : undefined}
+          aria-controls={open && results.length ? "portal-search-results" : undefined}
+          aria-activedescendant={open && results[activeIndex] ? `portal-search-option-${activeIndex}` : undefined}
           aria-autocomplete="list"
           aria-label="全站搜索"
-          className="input pl-9 pr-14 py-2"
+          className="input pl-9 pr-3 lg:pr-14 py-2 text-base sm:text-sm"
         />
         <span className="absolute left-3 text-subtle pointer-events-none">
           <IconSearch size={16} />
         </span>
         <span className="hidden lg:inline absolute right-2.5 text-[10px] font-medium text-subtle border border-line rounded px-1.5 py-0.5 pointer-events-none select-none">
-          Ctrl+K
+          {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl+K"}
         </span>
       </div>
+
       {open && results.length > 0 && (
         <ul
           id="portal-search-results"
           role="listbox"
-          className="absolute right-0 z-40 mt-2 w-[min(320px,calc(100vw-2rem))] sm:w-[440px] rounded-2xl border border-line bg-surface backdrop-blur-xl shadow-[var(--shadow-lg)] overflow-hidden p-1.5 space-y-0.5"
+          aria-label="搜索结果"
+          className={`${dropdownClass} p-1.5 space-y-0.5 max-h-[70vh] overflow-y-auto`}
         >
+          {loadingGlobal && (
+            <li className="px-3 py-1.5 text-[11px] text-subtle">
+              正在加载全站讲义与题库索引…
+            </li>
+          )}
+          {globalError && (
+            <li className="px-3 py-1.5 text-[11px] text-amber-700 dark:text-amber-300">
+              全站课时索引暂不可用，当前展示模块与路径匹配结果
+            </li>
+          )}
           {results.map((r, i) => (
-            <li key={`${r.type}-${r.id}`} id={`portal-search-option-${i}`} role="option" aria-selected={i === activeIndex}>
+            <li
+              key={`${r.type}-${r.id}`} id={`portal-search-option-${i}`}
+              role="option" aria-selected={i === activeIndex}
+            >
               <button
                 type="button"
+                tabIndex={-1}
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => go(r)}
-                onMouseEnter={() => setActiveIndex(i)}
-                className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-surface-2 active:scale-[0.99] transition-all duration-150 ${i === activeIndex ? "bg-surface-2" : ""}`}
+                className={`flex w-full items-start gap-2 sm:gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-surface-2 ${i === activeIndex ? "bg-surface-2" : ""}`}
               >
                 <span className={`mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${typeColor[r.type]}`}>
                   {typeLabel[r.type]}
@@ -175,7 +244,7 @@ export default function SearchBox() {
                   <span className="flex items-center justify-between gap-2">
                     <span className="block text-sm text-body font-medium truncate">{r.title}</span>
                     {r.moduleTitle && (
-                      <span className="shrink-0 text-[10px] text-brand font-medium px-1.5 py-0.5 rounded bg-accent-soft">
+                      <span className="shrink-0 text-[10px] text-brand font-medium px-1.5 py-0.5 rounded bg-accent-soft max-w-[38%] truncate">
                         {r.moduleTitle}
                       </span>
                     )}
@@ -187,9 +256,14 @@ export default function SearchBox() {
           ))}
         </ul>
       )}
+
       {open && results.length === 0 && (
-        <div className="absolute right-0 z-40 mt-2 w-[min(320px,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-4 text-xs text-muted shadow-[var(--shadow-lg)]">
-          未找到匹配结果
+        <div role="status" className={`${dropdownClass} p-4 text-xs text-muted`}>
+          {loadingGlobal
+            ? "正在加载全站讲义与题库索引…"
+            : globalError
+            ? "全站课时索引加载失败，未在模块/路径/分类中找到匹配结果。"
+            : "未找到匹配结果"}
         </div>
       )}
     </div>
