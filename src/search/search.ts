@@ -88,10 +88,15 @@ export function search(
     const tagsLower = item.tags ? item.tags.map((tag) => tag.toLowerCase()) : [];
     const topicsLower = item.topics ? item.topics.map((topic) => topic.toLowerCase()) : [];
     const moduleTitleLower = item.moduleTitle ? item.moduleTitle.toLowerCase() : "";
+    const activityTitleLower = item.activityTitle ? item.activityTitle.toLowerCase() : "";
     const summaryLower = (item.summary || "").toLowerCase();
 
     let baseScore = 0;
     let matchedTokens = 0;
+
+    // An exact title query should always beat incidental matches in summaries,
+    // tags, or the module label.
+    if (titleLower === q || activityTitleLower === q) baseScore += 20;
 
     for (const t of tokens) {
       let tokenMatched = false;
@@ -109,6 +114,10 @@ export function search(
       }
       if (moduleTitleLower && moduleTitleLower.includes(t)) {
         baseScore += 2;
+        tokenMatched = true;
+      }
+      if (activityTitleLower && activityTitleLower.includes(t)) {
+        baseScore += activityTitleLower === t ? 8 : 6;
         tokenMatched = true;
       }
       if (summaryLower.includes(t)) {

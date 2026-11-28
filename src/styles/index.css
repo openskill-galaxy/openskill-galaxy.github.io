@@ -72,7 +72,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-fg);
 }
 
 /* Scrollbar */
@@ -140,6 +140,8 @@ body {
     background: var(--accent);
     color: var(--accent-fg);
     box-shadow: var(--shadow-accent);
+    min-height: 2.75rem;
+    touch-action: manipulation;
   }
   .btn-primary:hover {
     background: var(--accent-hover);
@@ -149,6 +151,8 @@ body {
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border-strong);
+    min-height: 2.75rem;
+    touch-action: manipulation;
   }
   .btn-ghost:hover {
     background: var(--surface-2);
@@ -161,6 +165,9 @@ body {
     background: var(--surface);
     color: var(--text-muted);
     border: 1px solid var(--border);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    touch-action: manipulation;
   }
   .icon-btn:hover {
     background: var(--surface-2);
@@ -187,6 +194,7 @@ body {
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border-strong);
+    min-height: 2.75rem;
   }
   .input::placeholder {
     color: var(--text-subtle);
@@ -204,14 +212,16 @@ body {
   }
 }
 
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible,
+.icon-btn:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
 /* Gradient text — used sparingly for hero */
 .text-gradient { color: var(--accent-text); }
-.dark .text-gradient {
-  background: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 50%, #7dd3fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 
 /* Animations */
 @keyframes fadeIn {
@@ -283,7 +293,7 @@ body {
 }
 .front-lead { max-width: 30rem; margin-top: 1.4rem; color: var(--text-muted); font-size: 1rem; line-height: 1.8; }
 .front-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
-.front-actions a { min-height: 2.85rem; }
+.front-actions a { min-height: 2.85rem; touch-action: manipulation; }
 
 .front-map {
   position: relative;
@@ -347,6 +357,8 @@ body {
   border: 1px solid #aab1ff75;
   border-radius: 9px;
   background-color: #ffffff0f;
+  min-height: 2.75rem;
+  touch-action: manipulation;
 }
 .front-station:hover { background-color: #ffffff27; }
 .front-node {
@@ -434,12 +446,13 @@ body {
   .front-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
+  .front-map-header a, .front-section-header a, .catalog-enter { min-height: 2.75rem; }
   .front-intro, .catalog-finders { grid-template-columns: minmax(0, 1fr); }
   .front-copy { padding-block: .4rem .1rem; }
   .front-copy h1 { font-size: clamp(2.05rem, 8.4vw, 3.25rem); max-width: 11em; }
   .front-lead { margin-top: 1rem; font-size: .93rem; }
   .front-actions { margin-top: 1.2rem; }
-  .front-actions a { min-height: 2.65rem; }
+  .front-actions a { min-height: 2.75rem; }
   .front-map { min-height: 0; border-radius: 19px 19px 19px 6px; padding: 1.05rem; }
   .front-map-header { margin-bottom: .75rem; }
   .front-stations { gap: .42rem; }

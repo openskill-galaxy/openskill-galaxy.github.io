@@ -65,6 +65,7 @@ export default function SearchBox() {
             summary: item.summary,
             url: `${cleanUrl}?page=${encodeURIComponent(pagePath)}`,
             moduleTitle: item.moduleTitle || mod.title,
+            activityTitle: item.activityTitle,
           },
         ];
       });
@@ -250,6 +251,11 @@ export default function SearchBox() {
                     )}
                   </span>
                   <span className="block text-xs text-muted truncate mt-0.5">{r.summary}</span>
+                  {r.activityTitle && (
+                    <span className="block text-[11px] text-emerald-700 dark:text-emerald-300 truncate mt-0.5">
+                      可运行实作 · {r.activityTitle}
+                    </span>
+                  )}
                 </span>
               </button>
             </li>

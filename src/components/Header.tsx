@@ -209,7 +209,7 @@ export default function Header() {
           >
             {mobileNavOpen ? <IconClose size={18} /> : <IconMenu size={18} />}
           </button>
-          <Link to="/" aria-label="OpenSkill Galaxy 首页" className="flex items-center gap-2.5 shrink-0 group">
+          <Link to="/" aria-label="OpenSkill Galaxy 首页" className="flex min-h-11 min-w-11 justify-center items-center gap-2.5 shrink-0 group">
             <span className="inline-flex h-9 w-9 items-center justify-center brand-mark bg-accent text-white">
               <IconLogo size={20} />
             </span>

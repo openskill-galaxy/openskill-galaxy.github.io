@@ -65,6 +65,7 @@ export interface SearchResult {
   summary: string;
   url: string;
   moduleTitle?: string;
+  activityTitle?: string;
   tags?: string[];
   topics?: string[];
 }
